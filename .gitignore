@@ -1,0 +1,31 @@
+```gitignore
+# Binaries & build artifacts
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+matching-engine
+
+# Test & profiling outputs
+*.test
+*.out
+*.prof
+*.pprof
+coverage.html
+
+# Local runtime data & WAL logs
+data/
+*.wal
+*.log
+.env
+.env.local
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
