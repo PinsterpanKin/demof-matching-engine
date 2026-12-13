@@ -1,24 +1,26 @@
 package model
 
 type Side uint8
-const(
+
+const (
 	Buy Side = iota + 1
 	Sell
 )
 
 type OrderType uint8
-const(
+
+const (
 	Limit OrderType = iota + 1
 	Market
 )
 
 type Order struct {
-	ID uint64
-	Symbol string
-	Side Side
-	Type OrderType
-	Price int64
-	Quantity int64
+	ID                uint64
+	Symbol            string
+	Side              Side
+	Type              OrderType
+	Price             int64
+	Quantity          int64
 	RemainingQuantity int64
-	Timestamp int64
+	Timestamp         int64
 }

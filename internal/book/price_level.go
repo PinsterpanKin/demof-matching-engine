@@ -1,18 +1,18 @@
 package book
 
-import "https://github.com/PinsterpanKin/demof-matching-engine/internal/model"
+import "github.com/PinsterpanKin/demof-matching-engine/internal/model"
 
 type orderNode struct {
 	order *model.Order
-	prev *orderNode
-	next *orderNode
-	level *priceLevel
+	prev  *orderNode
+	next  *orderNode
+	level *PriceLevel
 }
 
 type PriceLevel struct {
-	Price int64
+	Price       int64
 	TotalVolume int64
-	OrderCount int
-	head *orderNode
-	tail *orderNode
+	OrderCount  int
+	head        *orderNode
+	tail        *orderNode
 }
