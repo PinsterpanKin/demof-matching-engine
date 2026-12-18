@@ -8,6 +8,7 @@ type orderNode struct {
 }
 
 type priceLevel struct {
+	owner *priceIndex
 	DepthLevel
 	head, tail *orderNode
 }
