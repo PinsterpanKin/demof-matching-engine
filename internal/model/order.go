@@ -14,6 +14,14 @@ const (
 	Market
 )
 
+type OrderRequest struct {
+	ID              uint64
+	Symbol          string
+	Side            Side
+	Type            OrderType
+	Price, Quantity int64
+}
+
 type Order struct {
 	ID                uint64
 	Symbol            string
