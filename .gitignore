@@ -29,3 +29,6 @@ data/
 *.swo
 .DS_Store
 Thumbs.db
+
+# Repository-local Go toolchain and build cache
+/.go/
