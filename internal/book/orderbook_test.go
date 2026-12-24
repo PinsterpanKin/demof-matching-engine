@@ -66,6 +66,10 @@ func TestSweep(t *testing.T) {
 				submit(t, b, r)
 			}
 			got := submit(t, b, order(200, c.taker, p, 10))
+			logMatchResult(t, got)
+			snapshot := depth(t, b, 5)
+			logOrderBook(t, snapshot)
+
 			want := MatchResult{[]model.Trade{
 				{MakerOrderID: 11, TakerOrderID: 200, Price: 101, Quantity: 3},
 				{MakerOrderID: 12, TakerOrderID: 200, Price: 101, Quantity: 4},
@@ -78,8 +82,8 @@ func TestSweep(t *testing.T) {
 			if c.taker == model.Sell {
 				d.Bids, d.Asks = d.Asks, d.Bids
 			}
-			if got := depth(t, b, 5); !reflect.DeepEqual(got, d) {
-				t.Fatal(got)
+			if !reflect.DeepEqual(snapshot, d) {
+				t.Fatal(snapshot)
 			}
 		})
 	}
