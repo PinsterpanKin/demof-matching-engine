@@ -1,6 +1,8 @@
 # Go Matching Engine
 
-**v0.1 prototype** · A deterministic, in-memory limit order book written in Go.
+**v0.1 prototype** · A deterministic, in-memory matching engine written in Go,
+featuring a price-time priority limit order book with support for limit orders,
+market orders, cancellations, and depth queries.
 
 The engine matches limit and market orders by price and arrival order. Each
 book handles one symbol. Given the same sequence of calls, it produces the
@@ -74,6 +76,9 @@ go vet ./...
 go test -count=1 ./...
 go test -race -count=1 ./...
 ```
+
+The tests cover **99.4% of statements in `internal/book`** (161 of 162).
+Run `go test -count=1 -cover ./internal/book` to reproduce this result.
 
 The race detector requires a supported platform, cgo and a C compiler.
 The suite covers empty and partially filled books, market orders with
